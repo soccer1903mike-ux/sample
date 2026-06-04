@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>もつ焼きおがわ/メニューリスト</title>
+  <script src="./js/menu.js"></script>
+  <link rel="stylesheet" href="./css/style (2).css">
+  <link rel="stylesheet" href="./css/drink.css">
+  <link href="https://fonts.googleapis.com/earlyaccess/hannari.css" rel="stylesheet">
+  <link rel="icon" href="./img/favicon.ico">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon-180x180.png">
+  <!-- jQuery -->
+  <script src="./js/jquery-3.7.1.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+
+<body>
+  <!-- ============================================================
+       ヘッダー / ナビゲーション
+  ============================================================ -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="flex">
+        <img src="./img/IMG_6632-removebg-preview_251x273.svg" alt="もつ焼きおがわのダルマのロゴ" width="40" height="auto">
+
+        <a href="./index.html" class="site-logo" aria-label="もつ焼きおがわ トップページへ">
+          <span class="logo-en">MOTUYAKI OGAWA</span>
+          <span class="logo-ja">もつ焼きおがわ</span>
+        </a>
+      </div>
+
+      <!-- ハンバーガーボタン -->
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false"
+        aria-controls="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- モバイルメニュー -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav aria-label="モバイルナビゲーション">
+      <ul class="mobile-nav-list">
+        <li><a href="./index.html" class="mobile-nav-link">TOPページへ戻る</a></li>
+      </ul>
+      <div class="mobile-menu-info">
+        <p><strong>営業時間</strong><br>
+          <span>火〜土 17:00〜23:00</span><br>
+          <span>日曜日 17:00〜22:00</span>
+        </p>
+        <p><strong>定休日</strong><br>
+          <span>月曜日</span>
+        </p>
+        <!-- 電話番号はここを変更 -->
+        <a href="tel:0428162210" class="mobile-tel-link">
+          <i class="fas fa-phone"></i>TEL 042-816-2210
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+  <!-- ============================================================
+       フローティングボタン群（画面下部固定）
+  ============================================================ -->
+  <div id="floating-buttons" class="floating-buttons" aria-label="クイックアクション">
+    <!-- 電話ボタン -->
+    <button id="float-tel-btn" class="float-btn float-tel" aria-label="電話をかける">
+      <i class="fas fa-phone" aria-hidden="true"></i>
+      <span><img src="./img/tel_img.png" alt="筆記体で書いた電話の画像"></span>
+    </button>
+    <!-- 地図ボタン -->
+    <a href="#info" class="float-btn float-map js-scroll-to" data-target="#info" aria-label="店舗情報・地図を見る">
+      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+      <span><img src="./img/map_img.png" alt="筆記体で書いた地図の画像"></span>
+    </a>
+  </div>
+
+  <!-- PCの場合の電話案内モーダル -->
+  <div id="tel-modal" class="tel-modal" role="dialog" aria-modal="true" aria-labelledby="tel-modal-title"
+    aria-hidden="true">
+    <div class="tel-modal-inner">
+      <button class="tel-modal-close" id="tel-modal-close" aria-label="閉じる">&times;</button>
+      <div class="tel-modal-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h2 id="tel-modal-title" class="tel-modal-title">お電話でのご予約</h2>
+      <p class="tel-modal-body">
+        恐れ入りますが、<br />
+        <strong>お手持ちのお電話</strong>よりおかけください。
+      </p>
+      <!-- 電話番号はここを変更 -->
+      <p class="tel-modal-number">042-816-2210</p>
+      <p class="tel-modal-hours">営業時間前にお電話いただけると非常に助かります。</p>
+      <button class="btn btn-primary tel-modal-ok" id="tel-modal-ok">閉じる</button>
+    </div>
+  </div>
+  <div id="tel-modal-overlay" class="tel-modal-overlay" aria-hidden="true"></div>
+  <section>
+    <div class="wrap">
+      <div class="header js-fade-in">
+        <p class="section-label">MENU LIST</p>
+        <h2 class="section-title">メニューリスト</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+
+      </div>
+      <div class="drink-wrap">
+        <div class="tabs">
+          <div class="tab active" onclick="show('drinks')">お飲み物</div>
+          <div class="tab" onclick="show('special')">名物</div>
+          <div class="tab" onclick="show('yaki')">焼き物</div>
+          <div class="tab" onclick="show('sashi')">刺</div>
+          <div class="tab" onclick="show('ippin')">一品</div>
+          <div class="tab" onclick="show('veg')">焼き野菜</div>
+        </div>
+
+        <div id="drinks" class="panel active">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span class="iname">生ビール</span><span class="iprice">¥600</span></div>
+              <div class="item hl"><span class="iname">瓶ビール（大瓶）</span><span class="iprice">¥790</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">ホッピー（赤）</div>
+                  <div class="inote">外¥350 ／ 中¥280</div>
+                </span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">チューハイ</span><span class="iprice">¥480</span></div>
+              <div class="item hl"><span class="iname">生レモンサワー</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">バイスサワー</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">アセロラサワー</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">赤玉パンチ</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">自家製トマトサワー</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">梅干しサワー</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">梅こんぶサワー</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">緑茶ハイ</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">烏龍ハイ</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">柚子茶ハイ</span><span class="iprice">¥490</span></div>
+              <div class="item hl"><span class="iname">梅割り</span><span class="iprice">¥400</span></div>
+              <div class="item hl"><span class="iname">ハイボール</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">コークハイボール</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">ジンジャーハイボール</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">バイスハイボール</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">芋焼酎</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">麦焼酎</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">こんぶ酎</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">梅酒</span><span class="iprice">¥520</span></div>
+              <div class="item hl"><span class="iname">日本酒</span><span class="iprice">¥600</span></div>
+              <div class="item hl"><span class="iname">梅干し（1ケ）</span><span class="iprice">¥100</span></div>
+              <div class="item hl"><span class="iname">レモン（2ケ）</span><span class="iprice">¥100</span></div>
+              <div class="item hl"><span class="iname">炭酸水</span><span class="iprice">¥300</span></div>
+              <div class="item hl"><span class="iname">コーラ</span><span class="iprice">¥380</span></div>
+              <div class="item hl"><span class="iname">ジンジャエール</span><span class="iprice">¥380</span></div>
+              <div class="item hl"><span class="iname">アセロラジュース</span><span class="iprice">¥380</span></div>
+              <div class="item hl"><span class="iname">烏龍茶</span><span class="iprice">¥380</span></div>
+              <div class="item hl"><span class="iname">緑茶</span><span class="iprice">¥380</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="special" class="panel">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span class="iname">惣れば</span><span class="iprice">¥500</span></div>
+              <div class="item hl"><span class="iname">牛もつ煮込み</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">マカロニサラダ</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">おまかせ5本</div>
+                  <div class="inote">盛り合わせ</div>
+                </span><span class="iprice">¥1,000</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">特製つくね</div>
+                  <div class="inote">つくP or 月見つくね</div>
+                </span><span class="iprice">¥420</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="yaki" class="panel">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span>
+                  <div class="iname">かしら</div>
+                  <div class="inote">頭肉</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">はつ</div>
+                  <div class="inote">心臓</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">はらみ</div>
+                  <div class="inote">横隔膜</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">れば</div>
+                  <div class="inote">肝臓</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">しろ</div>
+                  <div class="inote">大腸</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">たんすじ</div>
+                  <div class="inote">舌筋</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">ちれ</div>
+                  <div class="inote">脾臓</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">たん</div>
+                  <div class="inote">舌</div>
+                </span><span class="iprice">¥190</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">なんこつ</div>
+                  <div class="inote">気管</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">のどぶえ</div>
+                  <div class="inote">声帯</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">てっぽう</div>
+                  <div class="inote">直腸</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">のどがしら</div>
+                  <div class="inote">喉元</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">こりこり</div>
+                  <div class="inote">動脈</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span class="iname">ばら生姜</span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">上たん</div>
+                  <div class="inote">舌上質部</div>
+                </span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">とろばつ</div>
+                  <div class="inote">心上質部</div>
+                </span><span class="iprice">¥300</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">がつ芯</div>
+                  <div class="inote">胃上質部</div>
+                </span><span class="iprice">¥300</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">あぶら</div>
+                  <div class="inote">小腸脂</div>
+                </span><span class="iprice">¥300</span></div>
+              <div class="item hl"><span>
+                  <div class="iname">ぴーとろ</div>
+                  <div class="inote">首肉</div>
+                </span><span class="iprice">¥300</span></div>
+              <div class="item hl"><span class="iname">つくP</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">月見つくね</span><span class="iprice">¥420</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="sashi" class="panel">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span class="iname">たん刺</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">はつ刺</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">こぶくろ刺</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">ればトロユッケ</span><span class="iprice">¥600</span></div>
+            </div>
+          </div>
+          <div class="notice" style="margin-top:12px">低温調理・加熱処理</div>
+        </div>
+
+        <div id="ippin" class="panel">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span class="iname">牛もつ煮込み</span><span class="iprice">¥580</span></div>
+              <div class="item hl"><span class="iname">牛もつ煮込みたまご入り</span><span class="iprice">¥680</span></div>
+              <div class="item hl"><span class="iname">マカロニサラダ</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">酢もつ</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">冷やしトマト</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">酢豆腐</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">たまねぎサラダ</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">冷奴</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">おしんこ</span><span class="iprice">¥420</span></div>
+              <div class="item hl"><span class="iname">クリームチーズ醬油漬け</span><span class="iprice">¥550</span></div>
+              <div class="item hl"><span class="iname">煮込みじゃがバター</span><span class="iprice">¥350</span></div>
+              <div class="item hl"><span class="iname">赤いの</span><span class="iprice">¥150</span></div>
+              <div class="item hl"><span class="iname">もつ焼きスタミナ丼</span><span class="iprice">¥700</span></div>
+              <div class="item hl"><span class="iname">おがわのTKG</span><span class="iprice">¥480</span></div>
+              <div class="item hl"><span class="iname">ごはん</span><span class="iprice">¥300</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="veg" class="panel">
+          <div class="item-wrap">
+            <div class="grid">
+              <div class="item hl"><span class="iname">ねぎ</span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span class="iname">えりんぎ</span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span class="iname">しいたけ</span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span class="iname">なす</span><span class="iprice">¥250</span></div>
+              <div class="item hl"><span class="iname">厚揚げ</span><span class="iprice">¥250</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="notice">
+          ※串物の品切れは店内の木札をご覧下さい。<br>
+          ※価格はすべて税込表示です。<br>
+          ※お支払いは現金のみです。<br>
+          ※お席は2時間とさせて頂く場合がございます。
+        </div>
+      </div>
+
+    </div>
+    <div class="before-bord"></div>
+  </section>
+
+
+  <!-- ============================================================
+       店舗情報
+  ============================================================ -->
+  <div class="menu-page-info">
+    <section id="info" class="section info-section">
+      <div class="info-bg-img">
+        <div class="info-bg-before">
+          <div class="container">
+            <header class="section-header">
+              <p class="section-label">INFO</p>
+              <h2 class="section-title">店舗情報</h2>
+              <div class="section-deco" aria-hidden="true"></div>
+            </header>
+
+            <div class="info-grid">
+              <!-- 店舗詳細 -->
+              <div class="info-pic-cover">
+
+                <article>
+                  <div class="info-pic info-img-wrap"><img src="./img/info_outside.png" alt="もつ焼おがわの外観、外から撮影した写真">
+                  </div>
+                  <p>2025年10月23日開店</p>
+
+                </article>
+
+                <!-- 電話ボタン -->
+                <div class="info-actions">
+                  <a href="tel:0428162210" class="btn btn-primary info-tel-btn js-fade-in" id="info-tel-btn">
+                    <i class="fas fa-phone" aria-hidden="true"></i> 電話でご予約
+                  </a>
+                  <a href="https://www.instagram.com/motsuyaki_ogawa/" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-instagram js-fade-in" id="instagram-link">
+                    <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+                  </a>
+                </div>
+              </div>
+              <div class="info-details">
+                <table class="info-table">
+                  <tbody>
+                    <tr>
+                      <th scope="row"><i class="fas fa-store" aria-hidden="true"></i>店名</th>
+                      <td>もつ焼おがわ</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-clock" aria-hidden="true"></i>営業時間</th>
+                      <td>
+                        <ul class="hours-list">
+                          <li><span class="day">火～土</span><span class="time">17:00〜23:00</span></li>
+                          <li><span class="day sunday">日曜日</span><span class="time sunday">17:00〜22:00</span></li>
+                          <li class="hours-note">フードLO　：閉店1時間前</li>
+                          <li class="hours-note">ドリンクLO：閉店30分前</li>
+                        </ul>
+                      </td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-calendar-times" aria-hidden="true"></i>定休日</th>
+                      <td>月曜日</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-phone" aria-hidden="true"></i>電話</th>
+                      <!-- 電話番号はここを変更 -->
+                      <td><a href="tel:0428162210" class="info-tel-link">042-816-2210</a></td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>住所</th>
+                      <!-- 住所はここを変更 -->
+                      <td>〒194-0013<br />東京都町田市原町田６丁目１９−１５<br />大星ビル B</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-train" aria-hidden="true"></i>アクセス</th>
+                      <td>JR町田駅から徒歩5分<br />小田急町田駅から徒歩3分</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-chair" aria-hidden="true"></i>席数</th>
+                      <td>16席（カウンター席あり）</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-credit-card" aria-hidden="true"></i>お支払い</th>
+                      <td>現金のみ</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-calendar-check" aria-hidden="true"></i>ご予約</th>
+                      <td>電話予約のみ（お電話にてお受けしています）</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-users-slash" aria-hidden="true"></i>貸切</th>
+                      <td>不可</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><i class="fas fa-smoking" aria-hidden="true"></i>喫煙</th>
+                      <td>店外に喫煙スペースあり（店内禁煙）</td>
+                    </tr>
+                  </tbody>
+                </table>
+
+
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Googleマップ -->
+      <div class="info-map">
+        <!-- Googleマップはここのiframeのsrcを変更してください -->
+        <div class="map-wrap">
+          <iframe title="もつ焼おがわ の地図"
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3246.4322179023225!2d139.44388647602187!3d35.543026287553275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f9e30fa02cbd%3A0x8c619d68e4ba885a!2z44KC44Gk54S844GK44GM44KP!5e0!3m2!1sja!2sjp!4v1776394962064!5m2!1sja!2sjp"
+            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <!-- <p class="map-caption">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          東京都町田市原町田６丁目１９−１５ 大星ビル B
+        </p> -->
+      </div>
+    </section>
+  </div>
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       ご予約 / コンタクト
+  ============================================================ -->
+
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <header class="section-header section-header--light">
+        <p class="section-label">RESERVE</p>
+        <h2 class="section-title">ご予約・お問い合わせ</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+      </header>
+
+      <div class="contact-body">
+        <p class="contact-intro">
+          ご予約はお電話にて承っております。<br />
+          お気軽にお電話ください。
+        </p>
+        <!-- 電話番号はここを変更 -->
+        <a href="tel:0428162210" class="contact-tel-display" id="contact-tel-btn">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          <span class="contact-tel-number js-fade-in">042-816-2210</span>
+        </a>
+        <p class="contact-note">※ スマートフォンから発信できます</p>
+        <p class="contact-note">※ 予約なしのご来店も歓迎しています（席状況によりお待ちいただく場合があります）</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       フッター上部：フローティングボタンの代替（sticky想定）
+  ============================================================ -->
+  <!-- sticky ボタンバーはfloating-buttonsで代替 -->
+
+  <!-- ============================================================
+       フッター
+  ============================================================ -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-inner container">
+      <div class="flex"><img src="./img/IMG_6632-removebg-preview_251x273.svg" alt="もつ焼きおがわのダルマのロゴ" width="45"
+          height="auto">
+        <div class="footer-logo">
+          <a href="./index.html"><span class="logo-en">MOTUYAKI</span></a>
+          <a href="./index.html"><span class="logo-ja">もつ焼きおがわ</span></a>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p><i class="fas fa-clock" aria-hidden="true"></i> 火曜日〜土曜日 17:00〜23:00 ／ 日曜日 17:00〜22:00</p>
+        <p><i class="fas fa-calendar-times" aria-hidden="true"></i> 月曜日定休</p>
+        <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 〒194-0013 東京都町田市原町田６丁目１９−１５ 大星ビル B</p>
+        <!-- 電話番号はここを変更 -->
+        <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:0428162210">042-816-2210</a></p>
+      </div>
+
+      <div class="footer-sns">
+        <!-- InstagramのURLはここを変更 -->
+        <a href="https://www.instagram.com/motsuyaki_ogawa/" target="_blank" rel="noopener noreferrer" class="sns-link"
+          aria-label="Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i><img src="./img/instagram/Instagram_Glyph_White.svg"
+            alt="もつ焼きおがわのインスタグラム">
+        </a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 もつ焼きおがわ All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       TOPへ戻るボタン（赤提灯）
+  ============================================================ -->
+  <div id="back-to-top" class="back-to-top" aria-label="ページトップへ戻る" role="button" tabindex="0">
+    <div class="chochin-wrap">
+      <div class="chochin-top-arrow"><img src="./img/red_▶.png" alt="筆で書いた三角" width="20" height="auto"></div>
+      <div class="chochin-top-arrow-top"><img src="./img/top.png" alt="TOPの赤い画像" width="35" height="auto"></div>
+      <div class="chochin-body hero-noren"><img src="./img/chochin_44x103.png" alt="もつ焼きおがわの赤提灯"></div>
+    </div>
+  </div>
+
+
+
+</body>
+
+</html>

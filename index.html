@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="もつ焼おがわ｜東京都町田市。JR町田駅から徒歩5分。鮮度抜群の炭火もつ焼きと、おいしい一杯。17:00より営業。月曜定休。" />
+  <title>もつ焼きおがわ｜町田・炭火もつ焼き居酒屋</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/earlyaccess/hannari.css" rel="stylesheet">
+  <link rel="icon" href="./img/favicon.ico">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon-180x180.png">
+
+  <!-- jQuery -->
+  <script src="./js/jquery-3.7.1.min.js"></script>
+  <!-- Main JS -->
+  <script src="js/main.js"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="./css/all.min.css" />
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="css/style (2).css" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       オープニングオーバーレイ
+  ============================================================ -->
+  <div id="opening-overlay" aria-hidden="true">
+    <div id="opening-text-wrap">
+      <p id="opening-catch" class="opening-catch"></p>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ヘッダー / ナビゲーション
+  ============================================================ -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="flex">
+        <img src="./img/IMG_6632-removebg-preview_251x273.svg" alt="もつ焼おがわのダルマのロゴ" width="40" height="auto">
+        <a href="#hero" class="site-logo" aria-label="もつ焼おがわ トップへ">
+          <span class="logo-en">MOTSUYAKI OGAWA</span>
+          <span class="logo-ja">もつ焼おがわ</span>
+        </a>
+      </div>
+      <!-- ハンバーガーボタン -->
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="メニューを開く" aria-expanded="false"
+        aria-controls="mobile-menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
+  <!-- モバイルメニュー -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <nav aria-label="モバイルナビゲーション">
+      <ul class="mobile-nav-list">
+        <li><a href="#about" class="mobile-nav-link">こだわり</a></li>
+        <li><a href="#menu" class="mobile-nav-link">おすすめ</a></li>
+        <li><a href="#info" class="mobile-nav-link">店舗情報</a></li>
+        <li><a href="#faq" class="mobile-nav-link">よくある質問</a></li>
+        <li><a href="#contact" class="mobile-nav-link">ご予約</a></li>
+      </ul>
+      <div class="mobile-menu-info">
+        <p><strong>営業時間</strong><br>
+          <span>火〜土 17:00〜23:00</span><br>
+          <span>日曜日 17:00〜22:00</span>
+        </p>
+        <p><strong>定休日</strong><br>
+          <span>月曜日</span>
+        </p>
+        <!-- 電話番号はここを変更 -->
+        <a href="tel:0428162210" class="mobile-tel-link">
+          <i class="fas fa-phone"></i>TEL 042-816-2210
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       ファーストビュー（ヒーロー）
+  ============================================================ -->
+  <section id="hero" class="hero-section">
+
+    <!-- スライドショーラッパー -->
+    <div class="slideshow"> <!-- 各スライド：背景画像は style または CSS で指定 -->
+      <div class="slide active" style="background-image: url('./img/image_b6e2a1d9_.png')"></div>
+      <!-- <div class="slide" style="background-image: url('./img/IMG_6638_.jpg')"></div> -->
+      <div class="slide" style="background-image: url('./img/image_23c9ec92_.png')"></div> <!--オーバーレイ（暗幕） -->
+      <div class="embers">
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+        <div class="ember"></div>
+      </div>
+
+      <div class="smoke-layer">
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+        <div class="spuff"></div>
+      </div>
+
+      <div class="charcoal-glow"></div>
+      <div class="overlay"></div> <!-- コンテンツ（テキスト等） -->
+      <div class="content">
+        <!-- <h1>見出しテキスト</h1> -->
+      </div> <!-- ナビゲーション --> <button class="prev"></button> <button class="next"></button>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-noren" aria-hidden="true">
+        <span><img class="chochin-move" src="./img/chochin_44x103.png" alt="もつ焼きおがわの赤提灯" width="35"
+            height="auto"></span>
+        <span class="noren-char noren-chira">も</span>
+        <span class="noren-char noren-chira">つ</span>
+        <span class="noren-char noren-chira">焼</span>
+        <span class="noren-char noren-chira">お</span>
+        <span class="noren-char noren-chira">が</span>
+        <span class="noren-char noren-chira">わ</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-title-sub">炭火で仕上げる、素材にこだわったもつ焼き。</span>
+        <span class="hero-title-main">もつ焼おがわ</span>
+      </h1>
+      <p class="hero-catch">一人でも、ふたりでも、仕事帰りに。<br />気軽に飲める、町田の小さな灯り。</p>
+
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <i class="fas fa-clock" aria-hidden="true"></i>
+          <span>火〜土 17:00〜23:00 ／ 日 17:00〜22:00</span>
+        </div>
+        <div class="hero-meta-item">
+          <i class="fas fa-calendar-times" aria-hidden="true"></i>
+          <span>月曜定休</span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="tel:0428162210" class="btn btn-primary hero-tel-btn" id="hero-tel-btn">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          <span class="btn-text-pc btn-text-sp">電話でご予約</span>
+        </a>
+        <a href="#info" class="btn btn-outline hero-map-btn js-scroll-to" data-target="#info">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          アクセス
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint" aria-hidden="true">
+      <span class="scroll-text">SCROLL</span>
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       フローティングボタン群（画面下部固定）
+  ============================================================ -->
+  <div id="floating-buttons" class="floating-buttons" aria-label="クイックアクション">
+    <!-- 電話ボタン -->
+    <button id="float-tel-btn" class="float-btn float-tel" aria-label="電話をかける">
+      <i class="fas fa-phone" aria-hidden="true"></i>
+      <span><img src="./img/tel_img.png" alt="筆記体で書いた電話の画像"></span>
+    </button>
+    <!-- 地図ボタン -->
+    <a href="#info" class="float-btn float-map js-scroll-to" data-target="#info" aria-label="店舗情報・地図を見る">
+      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+      <span><img src="./img/map_img.png" alt="筆記体で書いた地図の画像"></span>
+    </a>
+  </div>
+
+  <!-- PCの場合の電話案内モーダル -->
+  <div id="tel-modal" class="tel-modal" role="dialog" aria-modal="true" aria-labelledby="tel-modal-title"
+    aria-hidden="true">
+    <div class="tel-modal-inner">
+      <button class="tel-modal-close" id="tel-modal-close" aria-label="閉じる">&times;</button>
+      <div class="tel-modal-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h2 id="tel-modal-title" class="tel-modal-title">お電話でのご予約</h2>
+      <p class="tel-modal-body">
+        恐れ入りますが、<br />
+        <strong>お手持ちのお電話</strong>よりおかけください。
+      </p>
+      <!-- 電話番号はここを変更 -->
+      <p class="tel-modal-number">042-816-2210</p>
+      <p class="tel-modal-hours">営業時間前にお電話いただけると非常に助かります。</p>
+      <button class="btn btn-primary tel-modal-ok" id="tel-modal-ok">閉じる</button>
+    </div>
+  </div>
+  <div id="tel-modal-overlay" class="tel-modal-overlay" aria-hidden="true"></div>
+  <!-- ============================================================
+       こだわり / 店の紹介
+  ============================================================ -->
+  <div class="before-bord"></div>
+  <section id="about" class="section about-section">
+
+    <div class="container">
+      <header class="section-header js-fade-in">
+        <p class="section-label">ABOUT</p>
+        <h2 class="section-title">おがわについて</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+      </header>
+
+      <div class="about-grid">
+        <!-- 写真エリア：実際の写真があれば src を差し替えてください -->
+
+        <p class="about-img img-wrap js-fade-in"><img src="./img/image_23c9ec92__.png" alt="備長炭で焼き上げている串もつ焼き"></p>
+
+        <div class="about-body js-fade-in">
+          <h3 class="about-heading js-fade-in">こだわり抜いた部位を、備長炭で<span>焼き上げる</span></h3>
+          <div class="about-text-box">
+            <p class="about-text js-fade-in">
+              「もつ焼おがわ」は、素材本来の味を
+              存分に生かし、備長炭で丹精込めて
+              一本一本、丁寧に焼き上げます。
+            </p>
+            <p class="about-text js-fade-in">
+              初めての方でも、おひとりでも、<br />
+              どうぞ気軽にお越しください。<br />
+            </p>
+
+          </div>
+          <ul class="about-points">
+            <li class="about-point js-fade-in"><i class="fas fa-check-circle" aria-hidden="true"></i>&#10004;
+              <strong>カウンター席あり</strong>一人でも入りやすい
+            </li>
+            <li class="about-point js-fade-in"><i class="fas fa-check-circle" aria-hidden="true"></i>&#10004;
+              <strong>鮮度抜群</strong>備長炭の炭火でじゅわっと
+            </li>
+            <li class="about-point js-fade-in"><i class="fas fa-check-circle" aria-hidden="true"></i>&#10004;
+              <strong>楽しく</strong>まったりのんびり飲める
+            </li>
+            <li class="about-point js-fade-in"><i class="fas fa-check-circle" aria-hidden="true"></i>&#10004;
+              <strong>仕事帰り</strong>にふらりと寄れる
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+    <!-- 3つの特徴カード -->
+    <div class="container">
+      <div class="feature-cards">
+        <article class="feature-card js-fade-in">
+          <div class="feature-card-icon"><i class="fas fa-fire-alt" aria-hidden="true"></i></div>
+          <h3 class="feature-card-title"><strong>備長炭の炭火でおいしい</strong></h3>
+          <p class="feature-card-text"><strong>備長炭</strong>の炭火ならではの香ばしさと、
+            しっかりとした火入れ。
+            <br>外はパリッと、<wbr>中はじゅわっと。
+          </p>
+        </article>
+        <article class="feature-card js-fade-in">
+          <div class="feature-card-icon"><i class="fas fa-door-open" aria-hidden="true"></i></div>
+          <h3 class="feature-card-title"><strong>入りやすい</strong></h3>
+          <p class="feature-card-text"><strong>紺色</strong>のれんを一歩くぐれば、あなたのいつもの空間が。町田市出身の店主が営む、地域密着型のお店です。
+          </p>
+        </article>
+        <article class="feature-card js-fade-in">
+          <div class="feature-card-icon"><i class="fas fa-glass-cheers" aria-hidden="true"></i></div>
+          <h3 class="feature-card-title"><strong>お酒との相性抜群</strong></h3>
+          <p class="feature-card-text"><strong>お酒</strong>ともつ焼きは相性抜群。
+            <br>ホッピーや焼酎。冷えたビールも格別です。
+            女性に大人気の特製サワーもあります。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <div class="before-bord"></div>
+  <!-- ============================================================
+       メニュー紹介
+  ============================================================ -->
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <header class="section-header">
+        <p class="section-label">RECOMMEND</p>
+        <h2 class="section-title">おすすめ</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+        <p class="section-desc">備長炭で丁寧に焼いた<wbr>もつ焼きを中心に、<wbr>一品料理やお酒を<wbr>ご用意しています。</p>
+      </header>
+
+      <!-- もつ焼き -->
+      <div class="menu-categor">
+        <h3 class="menu-cat-title js-fade-in">
+          <span class="menu-cat-en">YAKIMONO</span>
+          焼きもの
+        </h3>
+        <div class="menu-grid js-fade-in">
+          <article class="menu-card menu-card--featured js-fade-in">
+            <!-- 写真がある場合は img タグのコメントを外してください -->
+            <!-- <img src="img/negireba.png" alt="葱れば" class="menu-card-img" loading="lazy" /> -->
+
+            <div class="menu-card-img-placeholder negireba" role="img" aria-label="葱れば">
+              <i class="fas fa-drumstick-bite" aria-hidden="true"></i>
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-badge">おがわイチオシ</div>
+              <h4 class="menu-card-name">葱れば</h4>
+              <p class="menu-card-desc">特製葱ダレをれば（レバー）に乗せた<wbr>黄金コンビ。一品目にどうぞ。</p>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--featured js-fade-in">
+            <div class="menu-card-img-placeholder tsukune" role="img" aria-label="特製つくね">
+              <i class="fas fa-drumstick-bite" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-badge">おがわイチオシ</div>
+              <h4 class="menu-card-name">特製つくね</h4>
+              <p class="menu-card-desc">
+                お店自慢の2種類の特製つくね。<wbr>塩だれで焼き上げたつくねを<wbr>パリパリのピーマンと合わせた「つくP」<wbr>とたれで焼き上げたつくねを卵黄と<wbr>合わせた「月見つくね」は絶品です。
+              </p>
+            </div>
+          </article>
+
+          <article class="menu-card menu-card--featured js-fade-in">
+            <div class="menu-card-img-placeholder mori" role="img" aria-label="おまかせ5本盛り">
+              <i class="fas fa-drumstick-bite" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <div class="menu-card-badge">おがわイチオシ</div>
+              <h4 class="menu-card-name">おまかせ5本盛り</h4>
+              <p class="menu-card-desc">初めての方にぴったり。<wbr>その日のおすすめを<wbr>5本盛り合わせでお出しします。</p>
+            </div>
+          </article>
+
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder mori" role="img" aria-label="各種もつ焼き">
+              <i class="fas fa-drumstick-bite" aria-hidden="true"></i>
+              <p class="zyunnbityuu">※画像準備中
+              </p>
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">各種もつ焼き</h4>
+              <p class="menu-card-desc">たん・はつ・はらみ・かしら・しろ など、<wbr>定番から希少部位まで。<wbr>楽しんじゃってください。</p>
+            </div>
+          </article>
+        </div>
+        <div class="list-box">
+          <div class="menu-list"><a href="menu_tabs.html" target="_blank" rel="noopener noreferrer">メニューはこちら</a></div>
+        </div>
+
+      </div>
+
+      <!-- 一品料理 -->
+      <div class="menu-category">
+        <h3 class="menu-cat-title js-fade-in">
+          <span class="menu-cat-en">IPPIN</span>
+          一品料理
+        </h3>
+        <div class="menu-grid menu-grid--small">
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder nikomi menu-card-img-placeholder--sm" role="img" aria-label="もつ煮込み">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">もつ煮込み</h4>
+              <p class="menu-card-desc">じっくり煮込んだほろほろのもつ。<wbr>お酒のお供に。</p>
+            </div>
+          </article>
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder macaroni menu-card-img-placeholder--sm" role="img" aria-label="お通し">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">マカロニサラダ</h4>
+              <p class="menu-card-desc">燻した風味が病みつきになる、自家製のマカロニサラダです。まずは一杯。今日の仕事の疲れを<wbr>流しちゃってください。</p>
+            </div>
+          </article>
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder mame menu-card-img-placeholder--sm" role="img" aria-label="季節の一品">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">季節の一品</h4>
+              <p class="menu-card-desc">その季節にあった食材を使った一品。<wbr>来店ごとに新しい出会いが。</p>
+            </div>
+          </article>
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder sasi menu-card-img-placeholder--sm" role="img" aria-label="季節の一品">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">たん刺</h4>
+              <p class="menu-card-desc">低温調理で仕上げた一品。<wbr>さっぱりと召し上がっちゃってください。</p>
+            </div>
+          </article>
+        </div>
+        <div class="list-box js-fade-in">
+          <div class="menu-list"><a href="menu_tabs.html" target="_blank" rel="noopener noreferrer">メニューはこちら</a></div>
+        </div>
+      </div>
+
+      <!-- お酒 -->
+      <div class="menu-category">
+        <h3 class="menu-cat-title js-fade-in">
+          <span class="menu-cat-en">DRINK</span>
+          お酒・ドリンク
+        </h3>
+        <div class="menu-grid menu-grid--small">
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder lemone_sour menu-card-img-placeholder--sm" role="img"
+              aria-label="生レモンサワー">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">生レモンサワー</h4>
+              <p class="menu-card-desc">スッキリとした生レモンサワーです。<wbr>もつ焼きおがわの料理に合うんです。</p>
+            </div>
+          </article>
+          <article class="menu-card js-fade-in">
+            <div class="menu-card-img-placeholder tomato_sour menu-card-img-placeholder--sm" role="img"
+              aria-label="自家製トマトサワー">
+              <i class="fas fa-utensils" aria-hidden="true"></i>
+              <!-- <p class="zyunnbityuu"></p> -->
+            </div>
+            <div class="menu-card-body">
+              <h4 class="menu-card-name">自家製トマトサワー</h4>
+              <p class="menu-card-desc">フレッシュトマトの味わいを生かしたおがわならではの<wbr>人気トマトサワーです。</p>
+            </div>
+          </article>
+
+        </div>
+        <div class="menu-drinks js-fade-in">
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>生ビール</span></a></div>
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>ホッピー</span></a></div>
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>焼酎</span></a></div>
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>日本酒</span></a></div>
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>チューハイ</span></a></div>
+          <div><i class="fas" aria-hidden="true"></i><a class="drink-item" href="menu_tabs.html" target="_blank"
+              rel="noopener noreferrer"><span>ソフトドリンク</span></a></div>
+        </div>
+        <div class="list-box js-fade-in">
+          <div class="menu-list"><a href="menu_tabs.html" target="_blank" rel="noopener noreferrer">メニューはこちら</a></div>
+        </div>
+      </div>
+
+      <div class="menu-note js-fade-in">
+        <i class="fas fa-info-circle" aria-hidden="true"></i>
+        <p>メニューは季節・仕入れにより<wbr>変わる場合がございます。<wbr>詳しくはお電話にて<wbr>お問い合わせください。</p>
+      </div>
+    </div>
+  </section>
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       店舗情報
+  ============================================================ -->
+  <section id="info" class="section info-section">
+    <div class="info-bg-img">
+      <div class="info-bg-before">
+        <div class="container">
+          <header class="section-header">
+            <p class="section-label">INFO</p>
+            <h2 class="section-title">店舗情報</h2>
+            <div class="section-deco" aria-hidden="true"></div>
+          </header>
+
+          <div class="info-grid">
+            <!-- 店舗詳細 -->
+            <div class="info-pic-cover">
+
+              <article>
+                <div class="info-pic info-img-wrap"><img src="./img/info_outside.png" alt="もつ焼おがわの外観、外から撮影した写真">
+
+                </div>
+                <p>2025年10月23日開店</p>
+              </article>
+
+              <!-- 電話ボタン -->
+              <div class="info-actions">
+                <a href="tel:0428162210" class="btn btn-primary info-tel-btn js-fade-in" id="info-tel-btn">
+                  <i class="fas fa-phone" aria-hidden="true"></i> 電話でご予約
+                </a>
+                <a href="https://www.instagram.com/motsuyaki_ogawa/" target="_blank" rel="noopener noreferrer"
+                  class="btn btn-instagram js-fade-in" id="instagram-link">
+                  <i class="fab fa-instagram" aria-hidden="true"></i> Instagram
+                </a>
+              </div>
+            </div>
+            <div class="info-details">
+              <table class="info-table">
+                <tbody>
+                  <tr>
+                    <th scope="row"><i class="fas fa-store" aria-hidden="true"></i>店名</th>
+                    <td>もつ焼おがわ</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-clock" aria-hidden="true"></i>営業時間</th>
+                    <td>
+                      <ul class="hours-list">
+                        <li><span class="day">火～土</span><span class="time">17:00〜23:00</span></li>
+                        <li><span class="day sunday">日曜日</span><span class="time sunday">17:00〜22:00</span></li>
+                        <li class="hours-note">フードLO　：閉店1時間前</li>
+                        <li class="hours-note">ドリンクLO：閉店30分前</li>
+                      </ul>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-calendar-times" aria-hidden="true"></i>定休日</th>
+                    <td>月曜日</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-phone" aria-hidden="true"></i>電話</th>
+                    <!-- 電話番号はここを変更 -->
+                    <td><a href="tel:0428162210" class="info-tel-link">042-816-2210</a></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-map-marker-alt" aria-hidden="true"></i>住所</th>
+                    <!-- 住所はここを変更 -->
+                    <td>〒194-0013<br />東京都町田市原町田６丁目１９−１５<br />大星ビル B</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-train" aria-hidden="true"></i>アクセス</th>
+                    <td>JR町田駅から徒歩5分<br />小田急町田駅から徒歩3分</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-chair" aria-hidden="true"></i>席数</th>
+                    <td>16席（カウンター席あり）</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-credit-card" aria-hidden="true"></i>お支払い</th>
+                    <td>現金のみ</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-calendar-check" aria-hidden="true"></i>ご予約</th>
+                    <td>電話予約のみ（お電話にてお受けしています）</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-users-slash" aria-hidden="true"></i>貸切</th>
+                    <td>不可</td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><i class="fas fa-smoking" aria-hidden="true"></i>喫煙</th>
+                    <td>店外に喫煙スペースあり（店内禁煙）</td>
+                  </tr>
+                </tbody>
+              </table>
+
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Googleマップ -->
+    <div class="info-map">
+      <!-- Googleマップはここのiframeのsrcを変更してください -->
+      <div class="map-wrap">
+        <iframe title="もつ焼おがわ の地図"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3246.4322179023225!2d139.44388647602187!3d35.543026287553275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f9e30fa02cbd%3A0x8c619d68e4ba885a!2z44KC44Gk54S844GK44GM44KP!5e0!3m2!1sja!2sjp!4v1776394962064!5m2!1sja!2sjp"
+          width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <!-- <p class="map-caption">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        東京都町田市原町田６丁目１９−１５ 大星ビル B
+      </p> -->
+    </div>
+  </section>
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       よくある質問
+  ============================================================ -->
+  <section id="faq" class="section faq-section">
+    <div class="container">
+      <header class="section-header">
+        <p class="section-label">FAQ</p>
+        <h2 class="section-title">よくある質問</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+        <p class="section-desc">初めての方からよくいただくご質問をまとめました。</p>
+      </header>
+
+      <div class="faq-list js-fade-in">
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            予約はできますか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>はい、電話予約を承っています。営業時間内は営業対応<wbr>となりますので営業時間前を目途に<wbr>お電話下さると非常に助かります。<br />
+              電話番号：<a href="tel:0428162210">042-816-2210</a></p>
+            <p>なお貸切はお受けしておりません。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            一人でも入りやすいですか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>もちろんです。カウンター席があり、<wbr>おひとりさまのお客様も多くいらっしゃいます。<br />
+              仕事帰りにふらりと立ち寄っていただける、そんな親しみやすいお店です。<wbr>どうぞお気軽にのれんをくぐっちゃってください。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            支払いはカードや電子マネーは使えますか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>現在、お支払いは現金のみとなっております。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            何人まで入れますか？グループでも大丈夫ですか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>席数は16席です。小さなお店ですので、<wbr>グループでいらっしゃる場合は事前に<wbr>お電話でご確認いただくことをおすすめします。<wbr>なお貸切はお受けしておりません。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            タバコは吸えますか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>店内は禁煙です。店外に喫煙スペースをご用意しています。</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            定休日はいつですか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>月曜日が定休日です。<br />
+              火〜土は17:00〜23:00、<span class="info-day-sunday">日曜日は17:00〜22:00</span>で営業しています。 </p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">
+            <i class="fas fa-question-circle" aria-hidden="true"></i>
+            初めてでも入りやすいですか？
+            <span class="faq-arrow" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-answer">
+            <p>ぜひ気軽にいらしてください。<wbr>初めての方も大歓迎です。<wbr>わからないことがあれば、<wbr>スタッフに何でも聞いちゃってください。<br />
+              紺ののれんと赤提灯が目印です。</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       ご予約 / コンタクト
+  ============================================================ -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <header class="section-header section-header--light">
+        <p class="section-label">RESERVE</p>
+        <h2 class="section-title">ご予約・お問い合わせ</h2>
+        <div class="section-deco" aria-hidden="true"></div>
+      </header>
+
+      <div class="contact-body">
+        <p class="contact-intro">
+          ご予約はお電話にて承っております。<br />
+          お気軽にお電話ください。
+        </p>
+        <!-- 電話番号はここを変更 -->
+        <a href="tel:0428162210" class="contact-tel-display js-fade-in" id="contact-tel-btn">
+          <i class="fas fa-phone" aria-hidden="true"></i>
+          <span class="contact-tel-number">042-816-2210</span>
+        </a>
+        <p class="contact-note">※ スマートフォンから発信できます</p>
+        <p class="contact-note">※ 予約なしのご来店も歓迎しています（席状況によりお待ちいただく場合があります）</p>
+      </div>
+    </div>
+  </section>
+  <div class="before-bord"></div>
+
+  <!-- ============================================================
+       フッター上部：フローティングボタンの代替（sticky想定）
+  ============================================================ -->
+  <!-- sticky ボタンバーはfloating-buttonsで代替 -->
+
+  <!-- ============================================================
+       フッター
+  ============================================================ -->
+  <footer id="site-footer" class="site-footer">
+    <div class="footer-inner container">
+      <div class="flex footer-ogawa"><img src="./img/IMG_6632-removebg-preview_251x273.svg" alt="もつ焼きおがわのダルマのロゴ"
+          width="45" height="auto">
+        <div class="footer-logo">
+          <span class="logo-en">MOTSUYAKI</span>
+          <span class="logo-ja">もつ焼おがわ</span>
+        </div>
+      </div>
+
+      <div class="footer-info">
+        <p><i class="fas fa-clock" aria-hidden="true"></i> 火曜日〜土曜日 17:00〜23:00 ／ 日曜日 17:00〜22:00</p>
+        <p><i class="fas fa-calendar-times" aria-hidden="true"></i> 月曜日定休</p>
+        <p><i class="fas fa-map-marker-alt" aria-hidden="true"></i> 〒194-0013 東京都町田市原町田６丁目１９−１５ 大星ビル B</p>
+        <!-- 電話番号はここを変更 -->
+        <p><i class="fas fa-phone" aria-hidden="true"></i> <a href="tel:0428162210">042-816-2210</a></p>
+      </div>
+
+      <div class="footer-sns">
+        <!-- InstagramのURLはここを変更 -->
+        <a href="https://www.instagram.com/motsuyaki_ogawa/" target="_blank" rel="noopener noreferrer" class="sns-link"
+          aria-label="Instagram">
+          <i class="fab fa-instagram" aria-hidden="true"></i><img src="./img/instagram/Instagram_Glyph_White.svg"
+            alt="もつ焼おがわのインスタグラム">
+        </a>
+      </div>
+
+      <p class="footer-copy">&copy; 2026 もつ焼おがわ All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       TOPへ戻るボタン（赤提灯）
+  ============================================================ -->
+  <div id="back-to-top" class="back-to-top" aria-label="ページトップへ戻る" role="button" tabindex="0">
+    <div class="chochin-wrap">
+      <div class="chochin-top-arrow"><img src="./img/red_▶.png" alt="筆で書いた三角" width="20" height="auto"></div>
+      <div class="chochin-top-arrow-top"><img src="./img/top.png" alt="TOPの赤い画像" width="35" height="auto"></div>
+      <div class="chochin-body hero-noren"><img src="./img/chochin_44x103.png" alt="もつ焼おがわの赤提灯"></div>
+    </div>
+  </div>
+
+</body>
+
+</html>
